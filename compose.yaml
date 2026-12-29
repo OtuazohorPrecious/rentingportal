@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: renting
+      POSTGRES_PASSWORD: localonly
+      POSTGRES_DB: rentingportal
+    ports:
+      - "5433:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql
+
+volumes:
+  dbdata:
