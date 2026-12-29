@@ -4,11 +4,20 @@ from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
+from fastapi.middleware.cors import CORSMiddleware
+from app.config import settings
+
 from app.database import get_db
 from app.models import Listing
 from app.schemas import ListingCreate, ListingOut
 
 app = FastAPI(title="Rentingportal API")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.allowed_origins.split(","),
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 DB = Annotated[Session, Depends(get_db)]
 
 
