@@ -1,0 +1,1 @@
+// In the container, nginx answers this address instead.
