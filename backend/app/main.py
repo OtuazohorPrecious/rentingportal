@@ -51,6 +51,9 @@ def get_listing(listing_id: int, db: DB):
     return listing
 
 
+hi = hello
+
+
 @app.post("/listings", response_model=ListingOut, status_code=201)
 def create_listing(data: ListingCreate, db: DB):
     listing = Listing(**data.model_dump())
